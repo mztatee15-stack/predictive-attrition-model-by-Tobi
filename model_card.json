@@ -1,0 +1,10 @@
+{
+  "model_name": "HR Attrition Prediction Model",
+  "model_type": "XGBoost Classifier",
+  "dataset": "IBM HR Watson Dataset (1470 employees)",
+  "features": 44,
+  "auc_roc": 0.7703,
+  "trained_on": "2026",
+  "author": "Your Name Here",
+  "description": "Predicts probability of employee attrition based on HR data"
+}
