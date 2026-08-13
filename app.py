@@ -1,6 +1,6 @@
 # =============================================================================
-# POWER INTEGRATIONS — PEOPLE ANALYTICS PLATFORM
-# Bold Modern · PI Blue (#0F7AC0) + White · Correct brand colours
+# ATTRITION PREDICTION ENGINE — PEOPLE ANALYTICS DASHBOARD
+# Bold Modern · Blue (#0F7AC0) + White
 # =============================================================================
 
 import streamlit as st
@@ -15,24 +15,24 @@ import matplotlib.patches as mpatches
 matplotlib.use("Agg")
 
 st.set_page_config(
-    page_title="People Analytics · Power Integrations",
-    page_icon="https://www.power.com/themes/custom/power/assets/images/pi-logo.png",
+    page_title="HR Attrition Prediction Engine",
+    page_icon="🧠",
     layout="wide",
     initial_sidebar_state="expanded"
 )
 
-# ── PI Brand Colours (from actual logo + website) ─────────────────────────────
-PI_BLUE      = "#0F7AC0"      # "integrations" blue from logo
-PI_BLUE_DARK = "#0A5A8C"      # darker shade for hover/depth
-PI_BLUE_LIGHT= "#E8F4FB"      # very light blue for backgrounds
-PI_CHARCOAL  = "#1A1A2E"      # "power" dark from logo
-PI_WHITE     = "#FFFFFF"
-PI_OFFWHITE  = "#F5F8FC"
-PI_LIGHT     = "#EEF4F9"
-PI_BORDER    = "#D0E4F0"
-PI_TEXT      = "#1A1A2E"
-PI_MUTED     = "#6B7A99"
-PI_LOGO      = "https://www.power.com/themes/custom/power/assets/images/pi-logo.png"
+# ── Brand colours ─────────────────────────────
+BRAND_BLUE      = "#0F7AC0"      # primary blue
+BRAND_BLUE_DARK = "#0A5A8C"      # darker shade for hover/depth
+BRAND_BLUE_LIGHT= "#E8F4FB"      # very light blue for backgrounds
+BRAND_CHARCOAL  = "#1A1A2E"      # dark charcoal
+BRAND_WHITE     = "#FFFFFF"
+BRAND_OFFWHITE  = "#F5F8FC"
+BRAND_LIGHT     = "#EEF4F9"
+BRAND_BORDER    = "#D0E4F0"
+BRAND_TEXT      = "#1A1A2E"
+BRAND_MUTED     = "#6B7A99"
+BRAND_LOGO      = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F7AC0'/%3E%3Cpath d='M16 44 26 30l8 8 14-20' stroke='%23fff' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
 
 # Status colours
 RED    = "#DC2626"
@@ -51,7 +51,7 @@ st.markdown(f"""
 
 html, body, [class*="css"], .stApp {{
     font-family: 'Inter', sans-serif !important;
-    background: {PI_OFFWHITE} !important;
+    background: {BRAND_OFFWHITE} !important;
 }}
 .block-container {{
     padding: 0 !important;
@@ -60,11 +60,11 @@ html, body, [class*="css"], .stApp {{
 
 /* ── Sidebar ── */
 section[data-testid="stSidebar"] {{
-    background: {PI_CHARCOAL} !important;
+    background: {BRAND_CHARCOAL} !important;
     border-right: none !important;
 }}
 section[data-testid="stSidebar"] > div {{
-    background: {PI_CHARCOAL} !important;
+    background: {BRAND_CHARCOAL} !important;
 }}
 section[data-testid="stSidebar"] label,
 section[data-testid="stSidebar"] .stMarkdown p,
@@ -81,7 +81,7 @@ section[data-testid="stSidebar"] .stMultiSelect label {{
     letter-spacing: .06em !important;
 }}
 section[data-testid="stSidebar"] .stButton > button {{
-    background: {PI_BLUE} !important;
+    background: {BRAND_BLUE} !important;
     color: white !important;
     border: none !important;
     border-radius: 8px !important;
@@ -92,7 +92,7 @@ section[data-testid="stSidebar"] .stButton > button {{
     transition: background .15s !important;
 }}
 section[data-testid="stSidebar"] .stButton > button:hover {{
-    background: {PI_BLUE_DARK} !important;
+    background: {BRAND_BLUE_DARK} !important;
 }}
 
 /* ── Main app background ── */
@@ -101,29 +101,29 @@ section[data-testid="stSidebar"] .stButton > button:hover {{
 
 /* ── Expanders ── */
 .stExpander {{
-    background: {PI_WHITE} !important;
-    border: 1px solid {PI_BORDER} !important;
+    background: {BRAND_WHITE} !important;
+    border: 1px solid {BRAND_BORDER} !important;
     border-radius: 10px !important;
     margin-bottom: 6px !important;
     box-shadow: 0 1px 3px rgba(15,122,192,.06) !important;
 }}
 .stExpander > details > summary {{
-    color: {PI_TEXT} !important;
+    color: {BRAND_TEXT} !important;
     font-size: 13px !important;
     font-weight: 500 !important;
     padding: 12px 16px !important;
 }}
 .stExpander > details > summary:hover {{
-    background: {PI_LIGHT} !important;
+    background: {BRAND_LIGHT} !important;
     border-radius: 10px !important;
 }}
 .stMarkdown p, .stMarkdown li {{
-    color: {PI_MUTED} !important;
+    color: {BRAND_MUTED} !important;
     font-size: 13px !important;
 }}
-.stMarkdown strong {{ color: {PI_TEXT} !important; }}
+.stMarkdown strong {{ color: {BRAND_TEXT} !important; }}
 .stDownloadButton > button {{
-    background: {PI_BLUE} !important;
+    background: {BRAND_BLUE} !important;
     color: white !important;
     border: none !important;
     border-radius: 8px !important;
@@ -134,7 +134,7 @@ section[data-testid="stSidebar"] .stButton > button:hover {{
     transition: background .15s !important;
 }}
 .stDownloadButton > button:hover {{
-    background: {PI_BLUE_DARK} !important;
+    background: {BRAND_BLUE_DARK} !important;
 }}
 div[data-testid="stAlert"] {{
     background: #FEF3CD !important;
@@ -143,8 +143,8 @@ div[data-testid="stAlert"] {{
 }}
 
 /* ── PI Top navigation bar ── */
-.pi-topbar {{
-    background: {PI_CHARCOAL};
+.app-topbar {{
+    background: {BRAND_CHARCOAL};
     padding: 0 32px;
     display: flex;
     align-items: center;
@@ -153,46 +153,46 @@ div[data-testid="stAlert"] {{
     position: sticky;
     top: 0;
     z-index: 999;
-    border-bottom: 3px solid {PI_BLUE};
+    border-bottom: 3px solid {BRAND_BLUE};
 }}
-.pi-logo-section {{
+.app-logo-section {{
     display: flex;
     align-items: center;
     gap: 16px;
 }}
-.pi-logo-img {{
+.app-logo-img {{
     height: 24px;
     filter: brightness(0) invert(1);
 }}
-.pi-divider {{
+.app-divider {{
     width: 1px;
     height: 30px;
     background: rgba(255,255,255,.15);
 }}
-.pi-app-label {{
+.app-app-label {{
     display: flex;
     flex-direction: column;
 }}
-.pi-app-name {{
+.app-app-name {{
     font-size: 13px;
     font-weight: 700;
     color: #FFFFFF;
     letter-spacing: .01em;
     line-height: 1.2;
 }}
-.pi-app-sub {{
+.app-app-sub {{
     font-size: 10px;
-    color: {PI_BLUE};
+    color: {BRAND_BLUE};
     letter-spacing: .08em;
     text-transform: uppercase;
     font-weight: 500;
 }}
-.pi-nav-right {{
+.app-nav-right {{
     display: flex;
     align-items: center;
     gap: 12px;
 }}
-.pi-live-pill {{
+.app-live-pill {{
     display: flex;
     align-items: center;
     gap: 6px;
@@ -205,7 +205,7 @@ div[data-testid="stAlert"] {{
     color: #7DD3FC;
     letter-spacing: .04em;
 }}
-.pi-live-dot {{
+.app-live-dot {{
     width: 6px;
     height: 6px;
     border-radius: 50%;
@@ -213,20 +213,20 @@ div[data-testid="stAlert"] {{
     animation: blink 2s ease-in-out infinite;
 }}
 @keyframes blink {{0%,100%{{opacity:1}}50%{{opacity:.3}}}}
-.pi-date-pill {{
+.app-date-pill {{
     font-size: 11px;
     color: #94A3B8;
     letter-spacing: .02em;
 }}
 
 /* ── Hero strip (blue gradient under nav) ── */
-.pi-hero {{
-    background: linear-gradient(135deg, {PI_CHARCOAL} 0%, {PI_BLUE_DARK} 50%, {PI_BLUE} 100%);
+.app-hero {{
+    background: linear-gradient(135deg, {BRAND_CHARCOAL} 0%, {BRAND_BLUE_DARK} 50%, {BRAND_BLUE} 100%);
     padding: 28px 32px 32px;
     position: relative;
     overflow: hidden;
 }}
-.pi-hero::before {{
+.app-hero::before {{
     content: '';
     position: absolute;
     top: -40px; right: -40px;
@@ -234,7 +234,7 @@ div[data-testid="stAlert"] {{
     border-radius: 50%;
     background: rgba(15,122,192,.15);
 }}
-.pi-hero::after {{
+.app-hero::after {{
     content: '';
     position: absolute;
     bottom: -60px; right: 120px;
@@ -242,7 +242,7 @@ div[data-testid="stAlert"] {{
     border-radius: 50%;
     background: rgba(255,255,255,.04);
 }}
-.pi-hero-title {{
+.app-hero-title {{
     font-size: 26px;
     font-weight: 900;
     color: #FFFFFF;
@@ -250,19 +250,19 @@ div[data-testid="stAlert"] {{
     margin-bottom: 4px;
     position: relative;
 }}
-.pi-hero-sub {{
+.app-hero-sub {{
     font-size: 13px;
     color: rgba(255,255,255,.6);
     margin-bottom: 24px;
     position: relative;
 }}
-.pi-hero-metrics {{
+.app-hero-metrics {{
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 14px;
     position: relative;
 }}
-.pi-hcard {{
+.app-hcard {{
     background: rgba(255,255,255,.1);
     backdrop-filter: blur(10px);
     border: 1px solid rgba(255,255,255,.15);
@@ -272,14 +272,14 @@ div[data-testid="stAlert"] {{
     overflow: hidden;
     transition: background .2s;
 }}
-.pi-hcard:hover {{background: rgba(255,255,255,.15);}}
-.pi-hcard-accent {{
+.app-hcard:hover {{background: rgba(255,255,255,.15);}}
+.app-hcard-accent {{
     position: absolute;
     top: 0; left: 0; right: 0;
     height: 3px;
     border-radius: 14px 14px 0 0;
 }}
-.pi-hcard-label {{
+.app-hcard-label {{
     font-size: 10px;
     font-weight: 700;
     letter-spacing: .1em;
@@ -287,7 +287,7 @@ div[data-testid="stAlert"] {{
     color: rgba(255,255,255,.5);
     margin-bottom: 10px;
 }}
-.pi-hcard-value {{
+.app-hcard-value {{
     font-size: 36px;
     font-weight: 900;
     color: #FFFFFF;
@@ -295,7 +295,7 @@ div[data-testid="stAlert"] {{
     margin-bottom: 8px;
     letter-spacing: -.03em;
 }}
-.pi-hcard-delta {{
+.app-hcard-delta {{
     font-size: 11px;
     font-weight: 600;
 }}
@@ -304,16 +304,16 @@ div[data-testid="stAlert"] {{
 .hd-neut {{ color: rgba(255,255,255,.4); }}
 
 /* ── Body ── */
-.pi-body {{
-    background: {PI_OFFWHITE};
+.app-body {{
+    background: {BRAND_OFFWHITE};
     padding: 24px 32px 40px;
 }}
 
 /* ── Alert ── */
-.pi-alert {{
+.app-alert {{
     background: #FFF7ED;
     border: 1px solid #FED7AA;
-    border-left: 4px solid {PI_BLUE};
+    border-left: 4px solid {BRAND_BLUE};
     border-radius: 0 10px 10px 0;
     padding: 12px 16px;
     margin-bottom: 20px;
@@ -323,85 +323,85 @@ div[data-testid="stAlert"] {{
     align-items: center;
     gap: 10px;
 }}
-.pi-alert-icon {{
+.app-alert-icon {{
     font-size: 16px;
     flex-shrink: 0;
 }}
 
 /* ── Section headers ── */
-.pi-section {{
+.app-section {{
     margin: 28px 0 14px;
     display: flex;
     align-items: center;
     gap: 10px;
 }}
-.pi-section-icon {{
+.app-section-icon {{
     width: 34px;
     height: 34px;
     border-radius: 8px;
-    background: {PI_BLUE_LIGHT};
+    background: {BRAND_BLUE_LIGHT};
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 16px;
     flex-shrink: 0;
 }}
-.pi-section-text {{}}
-.pi-section-title {{
+.app-section-text {{}}
+.app-section-title {{
     font-size: 15px;
     font-weight: 700;
-    color: {PI_TEXT};
+    color: {BRAND_TEXT};
     letter-spacing: -.01em;
     line-height: 1.2;
 }}
-.pi-section-sub {{
+.app-section-sub {{
     font-size: 11px;
-    color: {PI_MUTED};
+    color: {BRAND_MUTED};
     margin-top: 1px;
 }}
-.pi-divider-line {{
+.app-divider-line {{
     border: none;
-    border-top: 1px solid {PI_BORDER};
+    border-top: 1px solid {BRAND_BORDER};
     margin: 24px 0;
 }}
 
 /* ── Risk table ── */
-.pi-table {{
+.app-table {{
     width: 100%;
     border-collapse: collapse;
     font-size: 13px;
-    border: 1px solid {PI_BORDER};
+    border: 1px solid {BRAND_BORDER};
     border-radius: 12px;
     overflow: hidden;
-    background: {PI_WHITE};
+    background: {BRAND_WHITE};
     box-shadow: 0 2px 8px rgba(15,122,192,.06);
 }}
-.pi-table thead tr {{
-    background: {PI_LIGHT};
+.app-table thead tr {{
+    background: {BRAND_LIGHT};
 }}
-.pi-table th {{
+.app-table th {{
     text-align: left;
     font-size: 10px;
     font-weight: 700;
     letter-spacing: .08em;
     text-transform: uppercase;
-    color: {PI_MUTED};
+    color: {BRAND_MUTED};
     padding: 12px 16px;
-    border-bottom: 1px solid {PI_BORDER};
+    border-bottom: 1px solid {BRAND_BORDER};
 }}
-.pi-table td {{
+.app-table td {{
     padding: 13px 16px;
     border-bottom: 1px solid #F1F5F9;
     color: #374151;
     vertical-align: middle;
 }}
-.pi-table tbody tr:last-child td {{ border-bottom: none; }}
-.pi-table tbody tr:hover td {{
-    background: {PI_LIGHT};
+.app-table tbody tr:last-child td {{ border-bottom: none; }}
+.app-table tbody tr:hover td {{
+    background: {BRAND_LIGHT};
     cursor: pointer;
 }}
-.emp-name {{ font-weight: 700; color: {PI_TEXT}; font-size: 13px; }}
-.dept-text {{ color: {PI_MUTED}; font-size: 12px; }}
+.emp-name {{ font-weight: 700; color: {BRAND_TEXT}; font-size: 13px; }}
+.dept-text {{ color: {BRAND_MUTED}; font-size: 12px; }}
 .bar-wrap {{ display: flex; align-items: center; gap: 8px; }}
 .risk-bar {{ height: 7px; border-radius: 4px; }}
 .risk-pct {{ font-size: 12px; font-weight: 700; }}
@@ -417,13 +417,13 @@ div[data-testid="stAlert"] {{
 .pill-m {{ background: {AMB_BG}; color: #92400E; }}
 .pill-l {{ background: {GRN_BG}; color: #166534; }}
 .t-up   {{ color: {RED};   font-size: 13px; }}
-.t-flat {{ color: {PI_MUTED}; font-size: 13px; }}
+.t-flat {{ color: {BRAND_MUTED}; font-size: 13px; }}
 .t-down {{ color: {GREEN}; font-size: 13px; }}
 
 /* ── Module cards ── */
 .mod-card {{
-    background: {PI_WHITE};
-    border: 1px solid {PI_BORDER};
+    background: {BRAND_WHITE};
+    border: 1px solid {BRAND_BORDER};
     border-radius: 14px;
     padding: 20px;
     box-shadow: 0 2px 8px rgba(15,122,192,.05);
@@ -432,7 +432,7 @@ div[data-testid="stAlert"] {{
 .mod-card-title {{
     font-size: 13px;
     font-weight: 700;
-    color: {PI_TEXT};
+    color: {BRAND_TEXT};
     margin-bottom: 14px;
     display: flex;
     align-items: center;
@@ -446,19 +446,19 @@ div[data-testid="stAlert"] {{
 }}
 .tag-fin  {{ background: #FEF3C7; color: #92400E; }}
 .tag-risk {{ background: {RED_BG}; color: #991B1B; }}
-.tag-ops  {{ background: {PI_BLUE_LIGHT}; color: {PI_BLUE_DARK}; }}
+.tag-ops  {{ background: {BRAND_BLUE_LIGHT}; color: {BRAND_BLUE_DARK}; }}
 .tag-perf {{ background: #F3E8FF; color: #6B21A8; }}
 .tag-dei  {{ background: #F0FDF4; color: #166534; }}
 .tag-eng  {{ background: #ECFDF5; color: #065F46; }}
 
 /* ── Insight callouts ── */
 .callout-blue {{
-    background: {PI_BLUE_LIGHT};
-    border-left: 4px solid {PI_BLUE};
+    background: {BRAND_BLUE_LIGHT};
+    border-left: 4px solid {BRAND_BLUE};
     border-radius: 0 8px 8px 0;
     padding: 10px 14px;
     font-size: 12px;
-    color: {PI_BLUE_DARK};
+    color: {BRAND_BLUE_DARK};
     margin-top: 10px;
 }}
 .callout-red {{
@@ -486,8 +486,8 @@ div[data-testid="stAlert"] {{
 }}
 .stat-box {{
     flex: 1;
-    background: {PI_LIGHT};
-    border: 1px solid {PI_BORDER};
+    background: {BRAND_LIGHT};
+    border: 1px solid {BRAND_BORDER};
     border-radius: 10px;
     padding: 14px 16px;
     text-align: center;
@@ -495,38 +495,38 @@ div[data-testid="stAlert"] {{
 .stat-val {{
     font-size: 28px;
     font-weight: 800;
-    color: {PI_TEXT};
+    color: {BRAND_TEXT};
     line-height: 1;
     margin-bottom: 4px;
 }}
 .stat-label {{
     font-size: 10px;
     font-weight: 600;
-    color: {PI_MUTED};
+    color: {BRAND_MUTED};
     text-transform: uppercase;
     letter-spacing: .07em;
 }}
 
 /* ── Footer ── */
-.pi-footer {{
-    background: {PI_CHARCOAL};
+.app-footer {{
+    background: {BRAND_CHARCOAL};
     padding: 20px 32px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     margin-top: 32px;
 }}
-.pi-footer-left {{
+.app-footer-left {{
     display: flex;
     align-items: center;
     gap: 12px;
 }}
-.pi-footer-logo {{
+.app-footer-logo {{
     height: 18px;
     filter: brightness(0) invert(1);
     opacity: .6;
 }}
-.pi-footer-text {{
+.app-footer-text {{
     font-size: 11px;
     color: #64748B;
 }}
@@ -581,7 +581,7 @@ def score_df(raw):
     return out.sort_values("risk_score", ascending=False).reset_index(drop=True)
 
 def bar_html(score, label):
-    c = {  "High": RED, "Medium": AMBER, "Low": GREEN }.get(label, PI_MUTED)
+    c = {  "High": RED, "Medium": AMBER, "Low": GREEN }.get(label, BRAND_MUTED)
     w = int(score * 120)
     return (f'<div class="bar-wrap">'
             f'<div class="risk-bar" style="width:{w}px;background:{c}"></div>'
@@ -599,15 +599,15 @@ def trend_html(score):
 
 def pi_chart(fig, axes=None):
     """Apply PI light theme to matplotlib figure."""
-    fig.patch.set_facecolor(PI_WHITE)
+    fig.patch.set_facecolor(BRAND_WHITE)
     for ax in (axes or fig.get_axes()):
-        ax.set_facecolor(PI_OFFWHITE)
-        ax.tick_params(colors=PI_MUTED, labelsize=9)
-        ax.xaxis.label.set_color(PI_MUTED)
-        ax.yaxis.label.set_color(PI_MUTED)
-        ax.title.set_color(PI_TEXT)
+        ax.set_facecolor(BRAND_OFFWHITE)
+        ax.tick_params(colors=BRAND_MUTED, labelsize=9)
+        ax.xaxis.label.set_color(BRAND_MUTED)
+        ax.yaxis.label.set_color(BRAND_MUTED)
+        ax.title.set_color(BRAND_TEXT)
         for spine in ax.spines.values():
-            spine.set_edgecolor(PI_BORDER)
+            spine.set_edgecolor(BRAND_BORDER)
 
 def shap_fig(row):
     df1 = pd.DataFrame([{c: row.get(c, 0) for c in feature_names}])
@@ -616,13 +616,13 @@ def shap_fig(row):
              .reindex(pd.Series(sv).abs().sort_values(ascending=False).index).head(10))
     fig, ax = plt.subplots(figsize=(7, 4))
     pi_chart(fig, [ax])
-    cols = [PI_BLUE if v > 0 else GREEN for v in imp["s"]]
+    cols = [BRAND_BLUE if v > 0 else GREEN for v in imp["s"]]
     ax.barh(range(len(imp)), imp["s"], color=cols, height=0.55, edgecolor="none")
     ax.set_yticks(range(len(imp)))
     ax.set_yticklabels(
         [f"{r['f'].replace('_Yes','').replace('_',' ')} = {r['v']:.0f}"
-         for _, r in imp.iterrows()], fontsize=9, color=PI_TEXT)
-    ax.axvline(0, color=PI_BORDER, lw=0.8)
+         for _, r in imp.iterrows()], fontsize=9, color=BRAND_TEXT)
+    ax.axvline(0, color=BRAND_BORDER, lw=0.8)
     ax.set_xlabel("Impact on attrition risk", fontsize=9)
     ax.set_title("Blue = increases risk   |   Green = decreases risk",
                  fontsize=9, pad=8)
@@ -691,7 +691,7 @@ def demo_data():
 with st.sidebar:
     st.markdown(f"""
     <div style="padding:22px 0 14px;text-align:center">
-      <img src="{PI_LOGO}" style="height:22px;filter:brightness(0)invert(1);margin-bottom:8px;display:block;margin-left:auto;margin-right:auto">
+      <img src="{BRAND_LOGO}" style="height:22px;filter:brightness(0)invert(1);margin-bottom:8px;display:block;margin-left:auto;margin-right:auto">
       <div style="font-size:10px;color:#475569;letter-spacing:.1em;text-transform:uppercase;font-weight:600">
         People Analytics
       </div>
@@ -740,19 +740,19 @@ with st.sidebar:
 # TOP NAV — sticky, always visible
 # =============================================================================
 st.markdown(f"""
-<div class="pi-topbar">
-  <div class="pi-logo-section">
-    <img src="{PI_LOGO}" class="pi-logo-img" alt="Power Integrations">
-    <div class="pi-divider"></div>
-    <div class="pi-app-label">
-      <span class="pi-app-name">People Analytics</span>
-      <span class="pi-app-sub">Attrition Intelligence Platform</span>
+<div class="app-topbar">
+  <div class="app-logo-section">
+    <img src="{BRAND_LOGO}" class="app-logo-img" alt="Attrition Engine">
+    <div class="app-divider"></div>
+    <div class="app-app-label">
+      <span class="app-app-name">People Analytics</span>
+      <span class="app-app-sub">Attrition Intelligence Platform</span>
     </div>
   </div>
-  <div class="pi-nav-right">
-    <span class="pi-date-pill">21 March 2026</span>
-    <div class="pi-live-pill">
-      <div class="pi-live-dot"></div>
+  <div class="app-nav-right">
+    <span class="app-date-pill">21 March 2026</span>
+    <div class="app-live-pill">
+      <div class="app-live-dot"></div>
       LIVE
     </div>
   </div>
@@ -774,12 +774,12 @@ elif load_demo or "demo" in st.session_state:
 
 if df is None:
     st.markdown(f"""
-    <div class="pi-hero">
-      <div class="pi-hero-title">People Analytics Platform</div>
-      <div class="pi-hero-sub">Upload a CSV of employees or load sample data to begin.</div>
+    <div class="app-hero">
+      <div class="app-hero-title">People Analytics Platform</div>
+      <div class="app-hero-sub">Upload a CSV of employees or load sample data to begin.</div>
     </div>
-    <div class="pi-body" style="text-align:center;padding:60px 32px">
-      <div style="font-size:15px;color:{PI_MUTED}">
+    <div class="app-body" style="text-align:center;padding:60px 32px">
+      <div style="font-size:15px;color:{BRAND_MUTED}">
         Use the sidebar to upload your employee CSV or click <strong>Load sample employees</strong>.
       </div>
     </div>
@@ -811,45 +811,45 @@ total_cost = (high_df["MonthlyIncome"]*12*cost_mult).sum() if "MonthlyIncome" in
 # HERO STRIP
 # =============================================================================
 st.markdown(f"""
-<div class="pi-hero">
-  <div class="pi-hero-title">Attrition Risk Dashboard</div>
-  <div class="pi-hero-sub">{len(df)} employees scored &nbsp;·&nbsp; Powered by XGBoost + SHAP explainability</div>
-  <div class="pi-hero-metrics">
-    <div class="pi-hcard">
-      <div class="pi-hcard-accent" style="background:linear-gradient(90deg,#F87171,#DC2626)"></div>
-      <div class="pi-hcard-label">High Risk</div>
-      <div class="pi-hcard-value">{hn}</div>
-      <div class="pi-hcard-delta {'hd-bad' if dh>=0 else 'hd-good'}">{'▲' if dh>=0 else '▼'} {abs(dh)} vs last week</div>
+<div class="app-hero">
+  <div class="app-hero-title">Attrition Risk Dashboard</div>
+  <div class="app-hero-sub">{len(df)} employees scored &nbsp;·&nbsp; Powered by XGBoost + SHAP explainability</div>
+  <div class="app-hero-metrics">
+    <div class="app-hcard">
+      <div class="app-hcard-accent" style="background:linear-gradient(90deg,#F87171,#DC2626)"></div>
+      <div class="app-hcard-label">High Risk</div>
+      <div class="app-hcard-value">{hn}</div>
+      <div class="app-hcard-delta {'hd-bad' if dh>=0 else 'hd-good'}">{'▲' if dh>=0 else '▼'} {abs(dh)} vs last week</div>
     </div>
-    <div class="pi-hcard">
-      <div class="pi-hcard-accent" style="background:linear-gradient(90deg,#FCD34D,#D97706)"></div>
-      <div class="pi-hcard-label">Medium Risk</div>
-      <div class="pi-hcard-value">{mn}</div>
-      <div class="pi-hcard-delta {'hd-bad' if dm>=0 else 'hd-good'}">{'▲' if dm>=0 else '▼'} {abs(dm)} vs last week</div>
+    <div class="app-hcard">
+      <div class="app-hcard-accent" style="background:linear-gradient(90deg,#FCD34D,#D97706)"></div>
+      <div class="app-hcard-label">Medium Risk</div>
+      <div class="app-hcard-value">{mn}</div>
+      <div class="app-hcard-delta {'hd-bad' if dm>=0 else 'hd-good'}">{'▲' if dm>=0 else '▼'} {abs(dm)} vs last week</div>
     </div>
-    <div class="pi-hcard">
-      <div class="pi-hcard-accent" style="background:linear-gradient(90deg,#6EE7B7,#16A34A)"></div>
-      <div class="pi-hcard-label">Low Risk</div>
-      <div class="pi-hcard-value">{ln}</div>
-      <div class="pi-hcard-delta hd-good">Stable workforce</div>
+    <div class="app-hcard">
+      <div class="app-hcard-accent" style="background:linear-gradient(90deg,#6EE7B7,#16A34A)"></div>
+      <div class="app-hcard-label">Low Risk</div>
+      <div class="app-hcard-value">{ln}</div>
+      <div class="app-hcard-delta hd-good">Stable workforce</div>
     </div>
-    <div class="pi-hcard">
-      <div class="pi-hcard-accent" style="background:linear-gradient(90deg,#7DD3FC,{PI_BLUE})"></div>
-      <div class="pi-hcard-label">Est. Attrition Cost</div>
-      <div class="pi-hcard-value">£{total_cost/1000:.0f}k</div>
-      <div class="pi-hcard-delta hd-bad">If high-risk leave</div>
+    <div class="app-hcard">
+      <div class="app-hcard-accent" style="background:linear-gradient(90deg,#7DD3FC,{BRAND_BLUE})"></div>
+      <div class="app-hcard-label">Est. Attrition Cost</div>
+      <div class="app-hcard-value">£{total_cost/1000:.0f}k</div>
+      <div class="app-hcard-delta hd-bad">If high-risk leave</div>
     </div>
   </div>
 </div>
 """, unsafe_allow_html=True)
 
 # ── Body starts ───────────────────────────────────────────────────────────────
-st.markdown('<div class="pi-body">', unsafe_allow_html=True)
+st.markdown('<div class="app-body">', unsafe_allow_html=True)
 
 if dh > 0:
     st.markdown(f"""
-    <div class="pi-alert">
-      <span class="pi-alert-icon">⚠</span>
+    <div class="app-alert">
+      <span class="app-alert-icon">⚠</span>
       <span><strong>{dh} employee{"s" if dh>1 else ""} crossed the high-risk threshold this week.</strong>
       Review the risk table below and consider immediate retention interventions.</span>
     </div>
@@ -860,11 +860,11 @@ if dh > 0:
 # SECTION 1 — RISK TABLE
 # =============================================================================
 st.markdown(f"""
-<div class="pi-section">
-  <div class="pi-section-icon">🎯</div>
-  <div class="pi-section-text">
-    <div class="pi-section-title">Top {len(dv)} highest-risk employees</div>
-    <div class="pi-section-sub">Sorted by attrition probability · Expand any row for full SHAP explanation</div>
+<div class="app-section">
+  <div class="app-section-icon">🎯</div>
+  <div class="app-section-text">
+    <div class="app-section-title">Top {len(dv)} highest-risk employees</div>
+    <div class="app-section-sub">Sorted by attrition probability · Expand any row for full SHAP explanation</div>
   </div>
 </div>
 """, unsafe_allow_html=True)
@@ -875,19 +875,19 @@ for _, r in dv.iterrows():
     dept  = r.get("Department","—")
     delta = r.get("score_delta", 0)
     ds    = f'+{delta:.0%}' if delta > 0 else f'{delta:.0%}'
-    dc    = f'color:{RED}' if delta > 0.05 else f'color:{GREEN}' if delta < -0.05 else f'color:{PI_MUTED}'
+    dc    = f'color:{RED}' if delta > 0.05 else f'color:{GREEN}' if delta < -0.05 else f'color:{BRAND_MUTED}'
     rows += f"""<tr>
       <td class="emp-name">{name}</td>
       <td class="dept-text">{dept}</td>
       <td>{bar_html(r['risk_score'], r['risk_label'])}</td>
-      <td style="font-size:12px;color:{PI_MUTED}">{r['top_reason']}</td>
+      <td style="font-size:12px;color:{BRAND_MUTED}">{r['top_reason']}</td>
       <td style="font-size:11px;font-weight:600;{dc}">{ds}</td>
       <td>{trend_html(r['risk_score'])}</td>
       <td>{pill(r['risk_label'])}</td>
     </tr>"""
 
 st.markdown(f"""
-<table class="pi-table">
+<table class="app-table">
   <thead><tr>
     <th>Employee</th><th>Department</th><th>Risk score</th>
     <th>Top reason</th><th>Δ Week</th><th>Trend</th><th>Status</th>
@@ -931,13 +931,13 @@ st.markdown('</div>', unsafe_allow_html=True)
 # =============================================================================
 # MODULE 1 — COST CALCULATOR
 # =============================================================================
-st.markdown('<hr class="pi-divider-line">', unsafe_allow_html=True)
+st.markdown('<hr class="app-divider-line">', unsafe_allow_html=True)
 st.markdown(f"""
-<div class="pi-section">
-  <div class="pi-section-icon">💰</div>
-  <div class="pi-section-text">
-    <div class="pi-section-title">Attrition cost calculator</div>
-    <div class="pi-section-sub">The financial exposure of current attrition risk · based on {cost_mult}× annual salary per leaver</div>
+<div class="app-section">
+  <div class="app-section-icon">💰</div>
+  <div class="app-section-text">
+    <div class="app-section-title">Attrition cost calculator</div>
+    <div class="app-section-sub">The financial exposure of current attrition risk · based on {cost_mult}× annual salary per leaver</div>
   </div>
 </div>
 """, unsafe_allow_html=True)
@@ -949,7 +949,7 @@ if "MonthlyIncome" in df.columns:
 
     c1,c2,c3 = st.columns(3)
     with c1:
-        st.markdown(f'<div class="mod-card"><div class="stat-label">Expected cost (risk-weighted)</div><div class="stat-val" style="color:{PI_BLUE}">£{cd["weighted_cost"].sum()/1000:.0f}k</div></div>', unsafe_allow_html=True)
+        st.markdown(f'<div class="mod-card"><div class="stat-label">Expected cost (risk-weighted)</div><div class="stat-val" style="color:{BRAND_BLUE}">£{cd["weighted_cost"].sum()/1000:.0f}k</div></div>', unsafe_allow_html=True)
     with c2:
         st.markdown(f'<div class="mod-card"><div class="stat-label">High-risk total exposure</div><div class="stat-val" style="color:{RED}">£{cd[cd["risk_label"]=="High"]["est_cost"].sum()/1000:.0f}k</div></div>', unsafe_allow_html=True)
     with c3:
@@ -960,10 +960,10 @@ if "MonthlyIncome" in df.columns:
         dept_cost = cd.groupby("Department")["weighted_cost"].sum().sort_values(ascending=False)
         fig, ax = plt.subplots(figsize=(8,3))
         pi_chart(fig,[ax])
-        cols = [PI_BLUE if i==0 else PI_BLUE_DARK if i==1 else "#7CB9E8" for i in range(len(dept_cost))]
+        cols = [BRAND_BLUE if i==0 else BRAND_BLUE_DARK if i==1 else "#7CB9E8" for i in range(len(dept_cost))]
         bars = ax.barh(dept_cost.index, dept_cost.values/1000, color=cols, height=0.45, edgecolor="none")
         for bar,val in zip(bars,dept_cost.values/1000):
-            ax.text(val+0.3, bar.get_y()+bar.get_height()/2, f"£{val:.0f}k", va="center", fontsize=9, color=PI_TEXT)
+            ax.text(val+0.3, bar.get_y()+bar.get_height()/2, f"£{val:.0f}k", va="center", fontsize=9, color=BRAND_TEXT)
         ax.set_xlabel("Expected attrition cost (£k)")
         ax.set_title("Risk-weighted cost by department")
         plt.tight_layout()
@@ -973,13 +973,13 @@ if "MonthlyIncome" in df.columns:
 # =============================================================================
 # MODULE 2 — FLIGHT RISK VELOCITY
 # =============================================================================
-st.markdown('<hr class="pi-divider-line">', unsafe_allow_html=True)
+st.markdown('<hr class="app-divider-line">', unsafe_allow_html=True)
 st.markdown(f"""
-<div class="pi-section">
-  <div class="pi-section-icon">🚀</div>
-  <div class="pi-section-text">
-    <div class="pi-section-title">Flight risk velocity</div>
-    <div class="pi-section-sub">Who is accelerating towards the exit? Not just who is high risk today — but who is moving fastest.</div>
+<div class="app-section">
+  <div class="app-section-icon">🚀</div>
+  <div class="app-section-text">
+    <div class="app-section-title">Flight risk velocity</div>
+    <div class="app-section-sub">Who is accelerating towards the exit? Not just who is high risk today — but who is moving fastest.</div>
   </div>
 </div>
 """, unsafe_allow_html=True)
@@ -991,13 +991,13 @@ with c1:
     pi_chart(fig,[ax])
     names  = [str(r.get("EmployeeName","")).split()[0][:14] for _,r in rising.iterrows()]
     deltas = rising["score_delta"].values*100
-    colors = [PI_BLUE if d>5 else AMBER if d>2 else "#7CB9E8" for d in deltas]
+    colors = [BRAND_BLUE if d>5 else AMBER if d>2 else "#7CB9E8" for d in deltas]
     ax.barh(range(len(names)),deltas,color=colors,height=0.5,edgecolor="none")
-    ax.set_yticks(range(len(names))); ax.set_yticklabels(names,fontsize=9,color=PI_TEXT)
+    ax.set_yticks(range(len(names))); ax.set_yticklabels(names,fontsize=9,color=BRAND_TEXT)
     ax.set_xlabel("Risk change (percentage points)")
     ax.set_title("Fastest-rising risk scores this week")
     for bar,val in zip(ax.patches,deltas):
-        ax.text(val+0.2, bar.get_y()+bar.get_height()/2, f"+{val:.1f}pp", va="center", fontsize=8, color=PI_TEXT)
+        ax.text(val+0.2, bar.get_y()+bar.get_height()/2, f"+{val:.1f}pp", va="center", fontsize=8, color=BRAND_TEXT)
     plt.tight_layout(); st.pyplot(fig,use_container_width=True); plt.close(fig)
 with c2:
     critical = rising[rising["score_delta"]>0.05]
@@ -1012,9 +1012,9 @@ with c2:
     if len(critical)>0:
         top = critical.iloc[0]
         st.markdown(f"""
-      <div style="margin-top:12px;padding-top:12px;border-top:1px solid {PI_BORDER}">
-        <div style="font-size:10px;color:{PI_MUTED};font-weight:700;text-transform:uppercase;letter-spacing:.07em;margin-bottom:4px">Top mover this week</div>
-        <div style="font-size:14px;font-weight:700;color:{PI_TEXT}">{top.get("EmployeeName","Unknown")}</div>
+      <div style="margin-top:12px;padding-top:12px;border-top:1px solid {BRAND_BORDER}">
+        <div style="font-size:10px;color:{BRAND_MUTED};font-weight:700;text-transform:uppercase;letter-spacing:.07em;margin-bottom:4px">Top mover this week</div>
+        <div style="font-size:14px;font-weight:700;color:{BRAND_TEXT}">{top.get("EmployeeName","Unknown")}</div>
         <div style="font-size:12px;color:{RED}">+{top['score_delta']:.0%} in 7 days · Now {top['risk_pct']}</div>
       </div>""", unsafe_allow_html=True)
     st.markdown("</div>", unsafe_allow_html=True)
@@ -1023,13 +1023,13 @@ with c2:
 # =============================================================================
 # MODULE 3 — DEPARTMENT HEALTH SCORECARD
 # =============================================================================
-st.markdown('<hr class="pi-divider-line">', unsafe_allow_html=True)
+st.markdown('<hr class="app-divider-line">', unsafe_allow_html=True)
 st.markdown(f"""
-<div class="pi-section">
-  <div class="pi-section-icon">🏢</div>
-  <div class="pi-section-text">
-    <div class="pi-section-title">Department health scorecard</div>
-    <div class="pi-section-sub">Four dimensions of workforce health — red means systemic problems, not just individual risk.</div>
+<div class="app-section">
+  <div class="app-section-icon">🏢</div>
+  <div class="app-section-text">
+    <div class="app-section-title">Department health scorecard</div>
+    <div class="app-section-sub">Four dimensions of workforce health — red means systemic problems, not just individual risk.</div>
   </div>
 </div>
 """, unsafe_allow_html=True)
@@ -1055,13 +1055,13 @@ if "Department" in df.columns:
     fig,ax=plt.subplots(figsize=(9,max(2.5,len(hdf)*1.3)))
     pi_chart(fig,[ax])
     im=ax.imshow(data,aspect="auto",cmap="RdYlGn",vmin=0,vmax=100)
-    ax.set_xticks(range(len(dims))); ax.set_xticklabels(dims,fontsize=9,color=PI_TEXT)
-    ax.set_yticks(range(len(hdf)));  ax.set_yticklabels(hdf.index,fontsize=9,color=PI_TEXT)
+    ax.set_xticks(range(len(dims))); ax.set_xticklabels(dims,fontsize=9,color=BRAND_TEXT)
+    ax.set_yticks(range(len(hdf)));  ax.set_yticklabels(hdf.index,fontsize=9,color=BRAND_TEXT)
     for i in range(len(hdf)):
         for j in range(len(dims)):
             v=data[i,j]
             ax.text(j,i,f"{v:.0f}",ha="center",va="center",fontsize=11,fontweight="bold",
-                    color="white" if v<45 else PI_TEXT)
+                    color="white" if v<45 else BRAND_TEXT)
     plt.colorbar(im,ax=ax,label="Health score (0=critical · 100=excellent)")
     ax.set_title("Department health heatmap — higher = healthier")
     plt.tight_layout(); st.pyplot(fig,use_container_width=True); plt.close(fig)
@@ -1072,13 +1072,13 @@ if "Department" in df.columns:
 # =============================================================================
 # MODULE 4 — TENURE DEATH VALLEY
 # =============================================================================
-st.markdown('<hr class="pi-divider-line">', unsafe_allow_html=True)
+st.markdown('<hr class="app-divider-line">', unsafe_allow_html=True)
 st.markdown(f"""
-<div class="pi-section">
-  <div class="pi-section-icon">⏳</div>
-  <div class="pi-section-text">
-    <div class="pi-section-title">Tenure death valley</div>
-    <div class="pi-section-sub">At what year of service are employees most likely to leave? Every company has a danger window — this is yours.</div>
+<div class="app-section">
+  <div class="app-section-icon">⏳</div>
+  <div class="app-section-text">
+    <div class="app-section-title">Tenure death valley</div>
+    <div class="app-section-sub">At what year of service are employees most likely to leave? Every company has a danger window — this is yours.</div>
   </div>
 </div>
 """, unsafe_allow_html=True)
@@ -1091,14 +1091,14 @@ if "YearsAtCompany" in df.columns:
     tr=td.groupby("band",observed=True)["risk_score"].agg(["mean","count"]).rename(columns={"mean":"avg","count":"n"})
     tr["pct"]=tr["avg"]*100
     fig,ax=plt.subplots(figsize=(9,4)); pi_chart(fig,[ax])
-    cols=[PI_BLUE if v>30 else AMBER if v>20 else "#7CB9E8" for v in tr["pct"]]
+    cols=[BRAND_BLUE if v>30 else AMBER if v>20 else "#7CB9E8" for v in tr["pct"]]
     ax.bar(range(len(tr)),tr["pct"],color=cols,width=0.6,edgecolor="none")
     ax.set_xticks(range(len(tr))); ax.set_xticklabels(tr.index,fontsize=9)
     ax.set_ylabel("Avg attrition risk (%)"); ax.set_title("Attrition risk by tenure band")
-    ax.axhline(y=tr["pct"].mean(),color=PI_MUTED,linestyle="--",lw=1,label="Company average")
+    ax.axhline(y=tr["pct"].mean(),color=BRAND_MUTED,linestyle="--",lw=1,label="Company average")
     for i,(bar,hc) in enumerate(zip(ax.patches,tr["n"])):
-        ax.text(bar.get_x()+bar.get_width()/2,bar.get_height()+0.5,f"n={int(hc)}",ha="center",fontsize=8,color=PI_MUTED)
-    ax.legend(fontsize=8,facecolor=PI_WHITE,edgecolor=PI_BORDER)
+        ax.text(bar.get_x()+bar.get_width()/2,bar.get_height()+0.5,f"n={int(hc)}",ha="center",fontsize=8,color=BRAND_MUTED)
+    ax.legend(fontsize=8,facecolor=BRAND_WHITE,edgecolor=BRAND_BORDER)
     plt.tight_layout(); st.pyplot(fig,use_container_width=True); plt.close(fig)
     peak=tr["pct"].idxmax(); pval=tr["pct"].max()
     st.markdown(f'<div class="callout-blue"><strong>Danger window: {peak}</strong> — highest avg attrition risk at {pval:.1f}%. Implement targeted career conversations for all employees in this tenure band.</div>', unsafe_allow_html=True)
@@ -1107,13 +1107,13 @@ if "YearsAtCompany" in df.columns:
 # =============================================================================
 # MODULE 5 — PAY EQUITY MATRIX
 # =============================================================================
-st.markdown('<hr class="pi-divider-line">', unsafe_allow_html=True)
+st.markdown('<hr class="app-divider-line">', unsafe_allow_html=True)
 st.markdown(f"""
-<div class="pi-section">
-  <div class="pi-section-icon">💷</div>
-  <div class="pi-section-text">
-    <div class="pi-section-title">Pay equity risk matrix</div>
-    <div class="pi-section-sub">Who is underpaid AND at risk? Top-left quadrant = most urgent action list.</div>
+<div class="app-section">
+  <div class="app-section-icon">💷</div>
+  <div class="app-section-text">
+    <div class="app-section-title">Pay equity risk matrix</div>
+    <div class="app-section-sub">Who is underpaid AND at risk? Top-left quadrant = most urgent action list.</div>
   </div>
 </div>
 """, unsafe_allow_html=True)
@@ -1125,26 +1125,26 @@ if "MonthlyIncome" in df.columns:
     pd2["pay_gap"]=(pd2["MonthlyIncome"]-pd2["level_median"])/pd2["level_median"]*100
     fig,ax=plt.subplots(figsize=(8,5)); pi_chart(fig,[ax])
     rv=pd2["risk_score"].values*100; pv=pd2["pay_gap"].values
-    sc=[(PI_BLUE if r>=50 and p<0 else AMBER if r>=50 else "#7CB9E8" if p<0 else GREEN)
+    sc=[(BRAND_BLUE if r>=50 and p<0 else AMBER if r>=50 else "#7CB9E8" if p<0 else GREEN)
         for r,p in zip(rv,pv)]
     ax.scatter(pv,rv,c=sc,s=55,alpha=0.8,edgecolors="none")
     pri=pd2[(pd2["risk_score"]>=0.5)&(pd2["pay_gap"]<0)].head(4)
     for _,row in pri.iterrows():
         ax.annotate(str(row.get("EmployeeName","")).split()[0],
                     xy=(row["pay_gap"],row["risk_score"]*100),
-                    xytext=(5,5),textcoords="offset points",fontsize=7,color=PI_TEXT)
-    ax.axhline(50,color=PI_MUTED,linestyle="--",lw=0.8,alpha=0.5)
-    ax.axvline(0, color=PI_MUTED,linestyle="--",lw=0.8,alpha=0.5)
+                    xytext=(5,5),textcoords="offset points",fontsize=7,color=BRAND_TEXT)
+    ax.axhline(50,color=BRAND_MUTED,linestyle="--",lw=0.8,alpha=0.5)
+    ax.axvline(0, color=BRAND_MUTED,linestyle="--",lw=0.8,alpha=0.5)
     ax.set_xlabel("Pay gap vs level median (% below = underpaid)")
     ax.set_ylabel("Attrition risk score (%)")
     ax.set_title("Pay equity risk matrix")
-    ax.text(-30,88,"PRIORITY FIX",fontsize=8,color=PI_BLUE,fontweight="bold",
-            bbox=dict(boxstyle="round,pad=0.3",facecolor=PI_BLUE_LIGHT,edgecolor=PI_BLUE,alpha=0.9))
-    patches=[mpatches.Patch(color=PI_BLUE,label="Underpaid + High risk"),
+    ax.text(-30,88,"PRIORITY FIX",fontsize=8,color=BRAND_BLUE,fontweight="bold",
+            bbox=dict(boxstyle="round,pad=0.3",facecolor=BRAND_BLUE_LIGHT,edgecolor=BRAND_BLUE,alpha=0.9))
+    patches=[mpatches.Patch(color=BRAND_BLUE,label="Underpaid + High risk"),
              mpatches.Patch(color=AMBER,   label="Paid ok + High risk"),
              mpatches.Patch(color="#7CB9E8",label="Underpaid + Low risk"),
              mpatches.Patch(color=GREEN,   label="Paid ok + Low risk")]
-    ax.legend(handles=patches,fontsize=8,facecolor=PI_WHITE,edgecolor=PI_BORDER,loc="lower right")
+    ax.legend(handles=patches,fontsize=8,facecolor=BRAND_WHITE,edgecolor=BRAND_BORDER,loc="lower right")
     plt.tight_layout(); st.pyplot(fig,use_container_width=True); plt.close(fig)
     pc=len(pd2[(pd2["risk_score"]>=0.5)&(pd2["pay_gap"]<0)])
     st.markdown(f'<div class="callout-blue"><strong>{pc} employees are both underpaid and high risk.</strong> A targeted pay adjustment for this group has the highest ROI of any single retention intervention.</div>', unsafe_allow_html=True)
@@ -1153,13 +1153,13 @@ if "MonthlyIncome" in df.columns:
 # =============================================================================
 # MODULE 6 — MANAGER IMPACT
 # =============================================================================
-st.markdown('<hr class="pi-divider-line">', unsafe_allow_html=True)
+st.markdown('<hr class="app-divider-line">', unsafe_allow_html=True)
 st.markdown(f"""
-<div class="pi-section">
-  <div class="pi-section-icon">👔</div>
-  <div class="pi-section-text">
-    <div class="pi-section-title">Manager impact analysis</div>
-    <div class="pi-section-sub">Which managers are retention assets and which are retention liabilities? The data doesn't lie.</div>
+<div class="app-section">
+  <div class="app-section-icon">👔</div>
+  <div class="app-section-text">
+    <div class="app-section-title">Manager impact analysis</div>
+    <div class="app-section-sub">Which managers are retention assets and which are retention liabilities? The data doesn't lie.</div>
   </div>
 </div>
 """, unsafe_allow_html=True)
@@ -1173,21 +1173,21 @@ if "Manager" in df.columns:
     c1,c2=st.columns(2)
     with c1:
         fig,ax=plt.subplots(figsize=(6,3.5)); pi_chart(fig,[ax])
-        cols=[PI_BLUE if v>0.4 else AMBER if v>0.25 else GREEN for v in mgr["avg_risk"]]
+        cols=[BRAND_BLUE if v>0.4 else AMBER if v>0.25 else GREEN for v in mgr["avg_risk"]]
         ax.barh(mgr.index,mgr["avg_risk"]*100,color=cols,height=0.45,edgecolor="none")
         ax.set_xlabel("Avg team attrition risk (%)"); ax.set_title("Team risk by manager")
         for i,(m,r) in enumerate(mgr.iterrows()):
             ax.text(r["avg_risk"]*100+0.5,i,f"{r['avg_risk']:.0%} · n={int(r['team_size'])}",
-                    va="center",fontsize=8,color=PI_TEXT)
+                    va="center",fontsize=8,color=BRAND_TEXT)
         plt.tight_layout(); st.pyplot(fig,use_container_width=True); plt.close(fig)
     with c2:
         fig,ax=plt.subplots(figsize=(6,3.5)); pi_chart(fig,[ax])
         x=np.arange(len(mgr)); w=0.35
-        ax.bar(x-w/2,mgr["high_n"],width=w,color=PI_BLUE,edgecolor="none",label="High risk")
+        ax.bar(x-w/2,mgr["high_n"],width=w,color=BRAND_BLUE,edgecolor="none",label="High risk")
         ax.bar(x+w/2,mgr["team_size"]-mgr["high_n"],width=w,color="#7CB9E8",edgecolor="none",label="Low/medium")
-        ax.set_xticks(x); ax.set_xticklabels(mgr.index,fontsize=8,color=PI_TEXT,rotation=10)
+        ax.set_xticks(x); ax.set_xticklabels(mgr.index,fontsize=8,color=BRAND_TEXT,rotation=10)
         ax.set_ylabel("Headcount"); ax.set_title("High-risk headcount per manager")
-        ax.legend(fontsize=8,facecolor=PI_WHITE,edgecolor=PI_BORDER)
+        ax.legend(fontsize=8,facecolor=BRAND_WHITE,edgecolor=BRAND_BORDER)
         plt.tight_layout(); st.pyplot(fig,use_container_width=True); plt.close(fig)
     worst=mgr["avg_risk"].idxmax(); best=mgr["avg_risk"].idxmin()
     st.markdown(f'<div style="display:flex;gap:10px;margin-top:8px"><div class="callout-red" style="flex:1"><strong>⚠ {worst}</strong> — highest team risk · consider leadership coaching</div><div class="callout-green" style="flex:1"><strong>✓ {best}</strong> — best retention manager · identify what they do differently</div></div>', unsafe_allow_html=True)
@@ -1198,13 +1198,13 @@ else:
 # =============================================================================
 # MODULE 7 — DEI BREAKDOWN
 # =============================================================================
-st.markdown('<hr class="pi-divider-line">', unsafe_allow_html=True)
+st.markdown('<hr class="app-divider-line">', unsafe_allow_html=True)
 st.markdown(f"""
-<div class="pi-section">
-  <div class="pi-section-icon">🌍</div>
-  <div class="pi-section-text">
-    <div class="pi-section-title">DEI attrition breakdown</div>
-    <div class="pi-section-sub">Is attrition risk distributed fairly? Any significant gap is both an ethical issue and a talent risk.</div>
+<div class="app-section">
+  <div class="app-section-icon">🌍</div>
+  <div class="app-section-text">
+    <div class="app-section-title">DEI attrition breakdown</div>
+    <div class="app-section-sub">Is attrition risk distributed fairly? Any significant gap is both an ethical issue and a talent risk.</div>
   </div>
 </div>
 """, unsafe_allow_html=True)
@@ -1214,11 +1214,11 @@ with c1:
     if "Gender" in df.columns:
         gr=df.groupby("Gender")["risk_score"].mean()*100
         fig,ax=plt.subplots(figsize=(5,3.5)); pi_chart(fig,[ax])
-        colors=[PI_BLUE,"#7CB9E8"]
+        colors=[BRAND_BLUE,"#7CB9E8"]
         bars=ax.bar(gr.index,gr.values,color=colors[:len(gr)],width=0.4,edgecolor="none")
         for bar,val in zip(bars,gr.values):
             ax.text(bar.get_x()+bar.get_width()/2,bar.get_height()+0.5,
-                    f"{val:.1f}%",ha="center",fontsize=10,fontweight="bold",color=PI_TEXT)
+                    f"{val:.1f}%",ha="center",fontsize=10,fontweight="bold",color=BRAND_TEXT)
         ax.set_ylabel("Avg attrition risk (%)"); ax.set_title("Risk by gender")
         ax.set_ylim(0,max(gr.values)*1.3)
         plt.tight_layout(); st.pyplot(fig,use_container_width=True); plt.close(fig)
@@ -1235,13 +1235,13 @@ with c2:
         lr=df.groupby("JobLevel")["risk_score"].agg(["mean","count"])
         lr.columns=["avg","n"]; lr["pct"]=lr["avg"]*100
         fig,ax=plt.subplots(figsize=(5,3.5)); pi_chart(fig,[ax])
-        colors=[PI_BLUE if v>30 else AMBER if v>20 else GREEN for v in lr["pct"]]
+        colors=[BRAND_BLUE if v>30 else AMBER if v>20 else GREEN for v in lr["pct"]]
         ax.bar(lr.index,lr["pct"],color=colors,width=0.6,edgecolor="none")
         ax.set_xlabel("Job level (1=junior, 5=senior)")
         ax.set_ylabel("Avg attrition risk (%)")
         ax.set_title("Risk by seniority level")
         for lvl,row in lr.iterrows():
-            ax.text(lvl,row["pct"]+0.5,f"n={int(row['n'])}",ha="center",fontsize=8,color=PI_MUTED)
+            ax.text(lvl,row["pct"]+0.5,f"n={int(row['n'])}",ha="center",fontsize=8,color=BRAND_MUTED)
         plt.tight_layout(); st.pyplot(fig,use_container_width=True); plt.close(fig)
         j=(lr.loc[1,"pct"] if 1 in lr.index else None); s=lr.loc[lr.index.max(),"pct"]
         if j and j>s*1.5:
@@ -1253,13 +1253,13 @@ with c2:
 # =============================================================================
 # MODULE 8 — RETENTION PRIORITISER
 # =============================================================================
-st.markdown('<hr class="pi-divider-line">', unsafe_allow_html=True)
+st.markdown('<hr class="app-divider-line">', unsafe_allow_html=True)
 st.markdown(f"""
-<div class="pi-section">
-  <div class="pi-section-icon">🎯</div>
-  <div class="pi-section-text">
-    <div class="pi-section-title">Retention investment prioritiser</div>
-    <div class="pi-section-sub">If you had £50k to spend on retention, where does it move the needle most? Ranked by ROI.</div>
+<div class="app-section">
+  <div class="app-section-icon">🎯</div>
+  <div class="app-section-text">
+    <div class="app-section-title">Retention investment prioritiser</div>
+    <div class="app-section-sub">If you had £50k to spend on retention, where does it move the needle most? Ranked by ROI.</div>
   </div>
 </div>
 """, unsafe_allow_html=True)
@@ -1287,13 +1287,13 @@ ivs.append({"Intervention":"Career pathing workshops","Affected":len(df),"Risk r
 if ivs:
     idf=pd.DataFrame(ivs).sort_values("ROI",ascending=False)
     fig,ax=plt.subplots(figsize=(9,max(3.5,len(idf)*.75))); pi_chart(fig,[ax])
-    colors=[PI_BLUE if p=="High" else AMBER for p in idf["Priority"]]
+    colors=[BRAND_BLUE if p=="High" else AMBER for p in idf["Priority"]]
     ax.barh(range(len(idf)),idf["ROI"],color=colors,height=0.5,edgecolor="none")
-    ax.set_yticks(range(len(idf))); ax.set_yticklabels([t[:50] for t in idf["Intervention"]],fontsize=9,color=PI_TEXT)
+    ax.set_yticks(range(len(idf))); ax.set_yticklabels([t[:50] for t in idf["Intervention"]],fontsize=9,color=BRAND_TEXT)
     ax.set_xlabel("ROI score (risk reduction per £ of investment)")
     ax.set_title("Retention investment prioritiser — highest ROI first")
-    hi=mpatches.Patch(color=PI_BLUE,label="High priority"); me=mpatches.Patch(color=AMBER,label="Medium priority")
-    ax.legend(handles=[hi,me],fontsize=8,facecolor=PI_WHITE,edgecolor=PI_BORDER)
+    hi=mpatches.Patch(color=BRAND_BLUE,label="High priority"); me=mpatches.Patch(color=AMBER,label="Medium priority")
+    ax.legend(handles=[hi,me],fontsize=8,facecolor=BRAND_WHITE,edgecolor=BRAND_BORDER)
     plt.tight_layout(); st.pyplot(fig,use_container_width=True); plt.close(fig)
     top=idf.iloc[0]
     st.markdown(f'<div class="callout-green"><strong>Recommended first action: {top["Intervention"]}</strong> — affects {top["Affected"]} employees · {top["Risk reduction"]} reduction · {top["Cost"]}</div>', unsafe_allow_html=True)
@@ -1304,7 +1304,7 @@ if ivs:
 # =============================================================================
 # DOWNLOAD + FOOTER
 # =============================================================================
-st.markdown('<hr class="pi-divider-line">', unsafe_allow_html=True)
+st.markdown('<hr class="app-divider-line">', unsafe_allow_html=True)
 ecols=[c for c in ["EmployeeName","Department","JobRole","Manager","Gender",
                     "risk_pct","risk_label","top_reason","MonthlyIncome",
                     "YearsAtCompany","YearsSinceLastPromotion","score_delta"]
@@ -1316,11 +1316,11 @@ st.download_button("⬇  Download full risk report as CSV",
 st.markdown('</div>', unsafe_allow_html=True)
 
 st.markdown(f"""
-<div class="pi-footer">
-  <div class="pi-footer-left">
-    <img src="{PI_LOGO}" class="pi-footer-logo" alt="Power Integrations">
-    <span class="pi-footer-text">People Analytics Platform &nbsp;·&nbsp; Predictions are probabilistic — use alongside human judgement</span>
+<div class="app-footer">
+  <div class="app-footer-left">
+    <img src="{BRAND_LOGO}" class="app-footer-logo" alt="Attrition Engine">
+    <span class="app-footer-text">People Analytics Platform &nbsp;·&nbsp; Predictions are probabilistic — use alongside human judgement</span>
   </div>
-  <span class="pi-footer-text">XGBoost + SHAP &nbsp;·&nbsp; IBM Watson HR dataset &nbsp;·&nbsp; 2026</span>
+  <span class="app-footer-text">XGBoost + SHAP &nbsp;·&nbsp; IBM Watson HR dataset &nbsp;·&nbsp; 2026</span>
 </div>
 """, unsafe_allow_html=True)
