@@ -1,37 +1,37 @@
 # 🧠 HR Attrition Prediction Engine
-### Production-grade ML system for employee flight risk detection
+### Employee flight-risk detection with explainable ML
 
 ![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=flat&logo=python&logoColor=white)
 ![XGBoost](https://img.shields.io/badge/XGBoost-2.0-orange?style=flat)
+![scikit--learn](https://img.shields.io/badge/scikit--learn-Benchmark-F7931E?style=flat&logo=scikitlearn&logoColor=white)
 ![SHAP](https://img.shields.io/badge/SHAP-Explainability-blueviolet?style=flat)
 ![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B?style=flat&logo=streamlit&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-Production_API-009688?style=flat&logo=fastapi&logoColor=white)
-![Status](https://img.shields.io/badge/Status-Live-22c55e?style=flat)
+![Status](https://img.shields.io/badge/Status-Portfolio_Project-185FA5?style=flat)
 
-> **Built by Tobi Omoode — People Scientist & HR Analytics practitioner**
-> Trained on IBM Watson HR Analytics dataset · 1,470 employees · 35 features · 44 engineered features
+> **Built by Tobi Omoode · Data science & AI practitioner**
+> Trained on the IBM Watson HR Analytics dataset · 1,470 employees · 35 raw features · 44 engineered features
 
 ---
 
 ## 🎯 The Business Problem
 
-Employee attrition costs organisations **1.5–2× an employee's annual salary** per leaver — a figure most HR teams can't quantify until it's too late. Without a predictive system, HR is always reacting to resignation letters rather than preventing them.
+Employee attrition costs organisations 1.5 to 2 times an employee's annual salary per leaver, a figure most HR teams cannot quantify until it is too late. Without a predictive system, HR is always reacting to resignation letters rather than preventing them.
 
 **This project answers three questions a VP of HR actually asks:**
 - Which employees are most likely to leave in the next 90 days?
-- *Why* is each person at risk — and what is the single biggest driver?
+- *Why* is each person at risk, and what is the single biggest driver?
 - What would it cost us if they left, and what should we do first?
 
 ---
 
 ## 🏗️ What I Built
 
-A full end-to-end ML system — from raw CSV to a live, explainable, interactive dashboard.
+An end-to-end ML pipeline, from raw CSV to an explainable, interactive dashboard.
 
 ```
 Raw HR Data (1,470 employees · 35 features · 16% attrition rate)
        ↓
-Data Pipeline — 4 useless columns dropped · 7 text columns encoded → 44 features
+Data Pipeline — 4 zero-variance columns dropped · 7 text columns encoded → 44 features
        ↓
 Train/Test Split — 1,176 training · 294 held-out test employees
        ↓
@@ -39,16 +39,14 @@ Model Comparison — Logistic Regression vs XGBoost (with class imbalance handli
        ↓
 SHAP Explainability — 44 SHAP values per employee · global + per-person charts
        ↓
-FastAPI Endpoint — /predict · /predict/batch · /health · Swagger docs
-       ↓
-Streamlit Dashboard — 8 strategic insight modules · live deployment
+Streamlit Dashboard — nine strategic insight modules
 ```
 
 ---
 
 ## 📊 Actual Model Results
 
-These are the real numbers from my training run — not estimates.
+These are the real numbers from my training run, not estimates.
 
 | Metric | Logistic Regression | XGBoost |
 |--------|-------------------|---------|
@@ -57,29 +55,29 @@ These are the real numbers from my training run — not estimates.
 | **Leavers caught (%)** | **68.1%** | 36.2% |
 | **Leavers missed** | **15** | 30 |
 
-> **Notable finding:** Logistic Regression outperformed XGBoost on this dataset across every metric. This is a real and valid result — not every dataset benefits from a more complex model. With only 237 attrition cases (16%) in 1,470 records, Logistic Regression's linear decision boundary generalised better than XGBoost's ensemble approach. The production model uses Logistic Regression, with XGBoost documented as the comparison baseline.
+> **Headline finding: the simpler model won.** Logistic regression beat XGBoost on every metric, including the business-critical one, leavers caught. With only 237 attrition cases (16%) in 1,470 records, the linear decision boundary generalised better than gradient boosting, even with `scale_pos_weight=5.2` compensating for the 5.2:1 class imbalance. Not every dataset rewards a more complex model, and publishing that comparison honestly is the point.
 
-**Class imbalance:** 986 stayed vs 190 left in training (5.2:1 ratio). XGBoost was trained with `scale_pos_weight=5.2` to handle this — yet Logistic Regression still won on leavers caught, which is the business-critical metric.
+**What this repository ships:** the XGBoost pipeline (`attrition_model.joblib`, 44 features), which powers the TreeExplainer SHAP dashboard below with global summary plots and per-employee waterfall explanations. Closing the gap to the logistic regression benchmark with SMOTE, hyperparameter tuning, and threshold optimisation is the first item on the roadmap.
 
-**Highest-risk employee found:** Row 92 in the test set — predicted probability **99.7%** — and they actually left. Profile: Age 25, Monthly Income £1,118, 1 year at company, working overtime, distance from home 24 miles.
+**Highest-risk employee found:** row 92 in the test set, predicted probability **99.7%**, and they actually left. Profile: age 25, monthly income £1,118, 1 year at company, working overtime, 24 miles from home.
 
 ---
 
-## 🖥️ Live Dashboard — 8 Strategic Modules
+## 🖥️ Dashboard — Nine Strategic Modules
 
-**[🔗 Live Demo →](https://mztatee15-stack-attrition.streamlit.app)** *(deploy to Streamlit Cloud to populate)*
+Runs locally in two commands (Quick Start below); Streamlit Cloud-ready.
 
 | Module | What it shows |
 |--------|--------------|
 | 🎯 **Risk table** | All employees ranked by attrition probability with SHAP explanations |
 | 💰 **Cost calculator** | £ exposure if high-risk employees leave (adjustable multiplier) |
-| 🚀 **Flight risk velocity** | Whose risk score is accelerating week-over-week |
+| 🚀 **Flight risk velocity** | Whose risk score is accelerating week over week |
 | 🏢 **Department health scorecard** | Heatmap: overtime, satisfaction, promotion velocity, risk |
 | ⏳ **Tenure death valley** | Which year of service has the highest attrition risk |
-| 💷 **Pay equity matrix** | Scatter: underpaid vs at-risk — the priority fix list |
-| 👔 **Manager impact analysis** | Which managers have the highest/lowest team risk scores |
+| 💷 **Pay equity matrix** | Scatter: underpaid vs at-risk, the priority fix list |
+| 👔 **Manager impact analysis** | Which managers have the highest and lowest team risk scores |
 | 🌍 **DEI breakdown** | Whether attrition risk is distributed fairly by gender and seniority |
-| 🎯 **Retention prioritiser** | Interventions ranked by ROI — where to spend the retention budget |
+| 🎯 **Retention prioritiser** | Interventions ranked by ROI, where to spend the retention budget |
 
 ---
 
@@ -98,7 +96,6 @@ cols_to_drop = ['EmployeeNumber', 'StandardHours', 'EmployeeCount', 'Over18']
 text_cols = ['BusinessTravel', 'Department', 'EducationField',
              'Gender', 'JobRole', 'MaritalStatus', 'OverTime']
 df_model = pd.get_dummies(df, columns=text_cols, drop_first=True)
-# Result: 47 columns total → 46 features (X) + 1 target (y)
 ```
 
 ### Class Imbalance Handling
@@ -121,91 +118,37 @@ xgb_model = XGBClassifier(
 ### SHAP Explainability
 
 Every prediction comes with two levels of explanation:
-- **Global:** `shap.summary_plot()` — which of the 44 features matter most across all 294 test employees
-- **Per-employee:** Waterfall chart — why this specific person was flagged, with each feature's exact SHAP contribution
-
-### Production API (FastAPI)
-
-```bash
-# Single prediction
-POST /predict
-{"Age": 25, "MonthlyIncome": 1118, "OverTime_Yes": 1, "YearsAtCompany": 1, ...}
-
-# Returns:
-{
-  "attrition_risk_pct": "99%",
-  "risk_label": "High",
-  "top_3_reasons": [
-    {"feature": "MonthlyIncome", "impact": 0.51},
-    {"feature": "OverTime_Yes",  "impact": 0.38},
-    {"feature": "YearsAtCompany","impact": 0.29}
-  ]
-}
-
-# Batch scoring (up to 500 employees)
-POST /predict/batch
-```
+- **Global:** `shap.summary_plot()` shows which of the 44 features matter most across all 294 test employees
+- **Per-employee:** waterfall chart showing why this specific person was flagged, with each feature's exact SHAP contribution
 
 ---
 
 ## 🗂️ Repository Structure
 
 ```
-hr-attrition-prediction-engine/
-│
-├── 📓 Notebooks
-│   ├── Attrition_prediction_engine.ipynb    # Full pipeline: EDA → modelling → SHAP → save
-│   └── model_comparison.png                 # LR vs XGBoost comparison chart
-│
-├── 🚀 Application
-│   ├── app.py                               # Streamlit dashboard (8 modules)
-│   ├── main.py                              # FastAPI endpoints
-│   ├── model.py                             # Model loading + prediction logic
-│   └── requirements.txt
-│
-├── 🤖 Model Artefacts
-│   ├── attrition_model.joblib               # Trained model (44 features)
-│   ├── feature_names.json                   # Exact feature list + order
-│   └── model_card.json                      # Model documentation
-│
-├── 📊 SHAP Evidence
-│   ├── shap_summary.png                     # Global feature importance (15 features shown)
-│   └── shap_waterfall.png                   # Per-employee explanation chart
-│
-└── 📁 Data
-    └── employee_test_data.csv               # 60-employee synthetic test dataset
+predictive-attrition-model-by-Tobi/
+├── app.py                    # Streamlit dashboard (nine modules, 1,300+ lines)
+├── attrition_model.joblib    # Trained XGBoost model (44 features)
+├── feature_names.json        # Exact feature list and order
+├── model_card.json           # Model documentation
+├── requirements.txt          # Dependencies
+├── model_comparison.png      # LR vs XGBoost comparison chart
+├── shap_summary.png          # Global feature importance
+└── shap_waterfall.png        # Per-employee explanation chart
 ```
 
 ---
 
 ## ⚡ Quick Start
 
-### Option A — Streamlit Dashboard
-
 ```bash
 git clone https://github.com/mztatee15-stack/predictive-attrition-model-by-Tobi.git
-cd hr-attrition-prediction-engine
+cd predictive-attrition-model-by-Tobi
 pip install -r requirements.txt
 streamlit run app.py
 ```
 
-Open `http://localhost:8501` — upload `employee_test_data.csv` or click **Load sample employees**.
-
-### Option B — FastAPI
-
-```bash
-uvicorn main:app --reload
-# Docs at: http://localhost:8000/docs
-```
-
-### Option C — Google Colab (no local setup)
-
-```python
-!pip install streamlit pyngrok shap xgboost --quiet
-!streamlit run app.py &
-from pyngrok import ngrok
-print("Dashboard:", ngrok.connect(8501))
-```
+Open `http://localhost:8501`, then click **Load sample employees**, or upload a CSV matching the 44 features listed in `feature_names.json`.
 
 ---
 
@@ -213,14 +156,12 @@ print("Dashboard:", ngrok.connect(8501))
 
 | Layer | Technology |
 |-------|-----------|
-| Language | Python 3.12 (Colab) |
+| Language | Python 3.10+ |
 | ML | XGBoost 2.0, scikit-learn |
 | Explainability | SHAP (TreeExplainer · 44 features · 294 test employees) |
-| API | FastAPI + Pydantic |
 | Dashboard | Streamlit |
-| Visualisation | Matplotlib, Seaborn |
+| Visualisation | Matplotlib |
 | Model persistence | joblib |
-| Deployment | Google Colab + ngrok (dev) · Streamlit Cloud (prod) |
 
 ---
 
@@ -228,16 +169,16 @@ print("Dashboard:", ngrok.connect(8501))
 
 From the actual model output on 1,470 IBM Watson employees:
 
-- **68.1% of employees who actually left were correctly identified** before they resigned (Logistic Regression)
-- **Highest-risk individual:** 99.7% predicted probability — confirmed leaver · Age 25 · Income £1,118/mo · Overtime · 1 year tenure
-- **Class imbalance finding:** At 5.2:1 (stayed:left), simpler models can outperform ensembles — a real data science result worth discussing in interviews
-- **8 strategic insight modules** surface the systemic causes behind individual scores — not just who is at risk, but why the organisation is leaking talent
+- **68.1% of employees who actually left were correctly identified** before they resigned (logistic regression benchmark)
+- **Highest-risk individual:** 99.7% predicted probability, confirmed leaver · age 25 · income £1,118/mo · overtime · 1 year tenure
+- **Class imbalance finding:** at 5.2:1 (stayed:left), simpler models can outperform ensembles, a real data science result worth discussing in interviews
+- **Nine strategic insight modules** surface the systemic causes behind individual scores: not just who is at risk, but why the organisation is leaking talent
 
 ---
 
 ## 💡 What I Learned & Would Do Differently
 
-**Logistic Regression beat XGBoost** — this was unexpected and genuinely interesting. With small imbalanced datasets, regularised linear models sometimes outperform gradient boosting because they are less likely to overfit the majority class. In a real deployment I would explore:
+**Logistic regression beat XGBoost.** This was unexpected and genuinely interesting. With small imbalanced datasets, regularised linear models sometimes outperform gradient boosting because they are less likely to overfit the majority class. In a real deployment I would explore:
 
 - SMOTE (synthetic minority oversampling) before XGBoost training
 - XGBoost hyperparameter tuning via cross-validation grid search
@@ -248,11 +189,12 @@ From the actual model output on 1,470 IBM Watson employees:
 
 ## 🔭 Production Roadmap
 
-- [ ] Live Workday/SAP connector — replace CSV upload with scheduled API pull
-- [ ] MLflow experiment registry — version and compare all model runs
-- [ ] Automated Slack/email alerts — notify manager when employee crosses threshold
-- [ ] Model drift monitoring — Evidently AI to flag data distribution shift
-- [ ] SMOTE + XGBoost rerun — test whether oversampling closes the gap with LR
+- [ ] SMOTE + tuned XGBoost rerun, to test whether oversampling closes the gap with logistic regression
+- [ ] FastAPI scoring endpoint (`/predict`, `/predict/batch`) with Swagger docs
+- [ ] Streamlit Cloud deployment for a public live demo
+- [ ] Live HRIS connector, replacing CSV upload with a scheduled API pull
+- [ ] MLflow experiment registry to version and compare all model runs
+- [ ] Model drift monitoring (Evidently AI) to flag data distribution shift
 
 ---
 
@@ -267,18 +209,18 @@ From the actual model output on 1,470 IBM Watson employees:
 
 ## 👤 About
 
-I'm **Tobi Omoode**, a People Scientist building at the intersection of people data, machine learning, and strategic HR. This is Project 01 of a 6-project HR Analytics portfolio built to demonstrate production-grade data science skills applied to real workforce challenges.
+I am **Tobi Omoode**. I build ML models, AI agents and analytics systems, applied so far to people data. This project is part of my applied machine learning portfolio.
 
+[![Portfolio](https://img.shields.io/badge/Portfolio-mztatee15--stack.github.io-185FA5?style=flat)](https://mztatee15-stack.github.io)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Tobi_Omoode-0077B5?style=flat&logo=linkedin)](https://linkedin.com/in/tobi8943)
-[![GitHub](https://img.shields.io/badge/GitHub-Follow-181717?style=flat&logo=github)](https://github.com/mztatee15-stack)
-[![Portfolio](https://img.shields.io/badge/Portfolio-HR_Analytics-185FA5?style=flat)](https://mztatee15-stack-attrition.streamlit.app)
+[![GitHub](https://img.shields.io/badge/GitHub-mztatee15--stack-181717?style=flat&logo=github)](https://github.com/mztatee15-stack)
 
 ---
 
 ## ⚠️ Disclaimer
 
-This model was trained on a fictional IBM dataset for educational and portfolio purposes. All predictions are probabilistic — this tool is designed to support HR decision-making, not replace human judgement. Employee data should always be handled in accordance with GDPR and relevant data protection legislation.
+This model was trained on a fictional IBM dataset for educational and portfolio purposes. All predictions are probabilistic. This tool is designed to support HR decision-making, not replace human judgement. Employee data should always be handled in accordance with GDPR and relevant data protection legislation.
 
 ---
 
-*Project 01 of 6 · HR Analytics Portfolio · Tobi Omoode · 2026*
+*Applied ML portfolio · Tobi Omoode · 2026*

@@ -4,7 +4,9 @@
   "dataset": "IBM HR Watson Dataset (1470 employees)",
   "features": 44,
   "auc_roc": 0.7703,
+  "benchmark_model": "Logistic Regression",
+  "benchmark_auc_roc": 0.7971,
   "trained_on": "2026",
-  "author": "Your Name Here",
-  "description": "Predicts probability of employee attrition based on HR data"
+  "author": "Tobi Omoode",
+  "description": "Predicts probability of employee attrition. Shipped model is XGBoost with SHAP TreeExplainer; logistic regression benchmark documented in README."
 }
